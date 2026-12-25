@@ -1,25 +1,30 @@
 package com.github.jowiees.CafeteriaEPSEVG.controller;
 
-import com.github.jowiees.CafeteriaEPSEVG.response.item.ItemResponse;
+import com.github.jowiees.CafeteriaEPSEVG.dto.request.item.ItemFilter;
+import com.github.jowiees.CafeteriaEPSEVG.dto.response.item.ItemResponse;
 import com.github.jowiees.CafeteriaEPSEVG.service.ItemService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("items")
+@RequiredArgsConstructor
 public class ItemController {
 
     private final ItemService itemService;
 
-    public ItemController(ItemService itemService) {
-        this.itemService = itemService;
+    @SuppressWarnings("NullableProblems")
+    @GetMapping
+    public Page<ItemResponse> getAll(@ModelAttribute ItemFilter filter, Pageable pageable) {
+        return itemService.getAll(filter,pageable);
     }
 
-    @GetMapping()
-    public List<ItemResponse> getAll() {
-        return itemService.getAll();
+    @GetMapping("{id}")
+    public ItemResponse getById(@PathVariable Long id) {
+        return itemService.getById(id);
     }
+
 }

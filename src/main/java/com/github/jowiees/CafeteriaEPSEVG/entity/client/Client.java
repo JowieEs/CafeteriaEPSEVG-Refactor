@@ -1,43 +1,30 @@
 package com.github.jowiees.CafeteriaEPSEVG.entity.client;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import org.hibernate.annotations.CreationTimestamp;
+import java.time.LocalDateTime;
 
-import java.util.Objects;
-
+@Getter
 @Entity
+@Table(name = "clients")
 @Inheritance(strategy = InheritanceType.JOINED)
-@DiscriminatorColumn(name = "client_type")
+@DiscriminatorColumn(name = "client_type", discriminatorType = DiscriminatorType.STRING)
 public abstract class Client {
     @Id
-    @GeneratedValue
-    private Integer memberId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    public Client() {
-    }
+    @Column(length = 100, unique = true, nullable = false)
+    private String universityCardCode;
 
-    public Client(String client_type) {
-    }
+    @Column(length = 100, nullable = false)
+    private String name;
 
-    public Integer getMemberId() {
-        return memberId;
-    }
+    @Column(name = "client_type", updatable = false, insertable = false)
+    private String clientType;
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Client client = (Client) o;
-        return Objects.equals(memberId, client.memberId);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(memberId);
-    }
-
-    @Override
-    public String toString() {
-        return "Client{" +
-                "member_id=" + memberId +
-                '}';
-    }
+    @CreationTimestamp
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
 }

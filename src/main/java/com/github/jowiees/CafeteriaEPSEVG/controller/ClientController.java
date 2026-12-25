@@ -1,40 +1,29 @@
 package com.github.jowiees.CafeteriaEPSEVG.controller;
 
-import com.github.jowiees.CafeteriaEPSEVG.response.client.ClientResponse;
-import com.github.jowiees.CafeteriaEPSEVG.response.client.ProfessorResponse;
-import com.github.jowiees.CafeteriaEPSEVG.response.client.StudentResponse;
+import com.github.jowiees.CafeteriaEPSEVG.dto.request.client.ClientFilter;
+import com.github.jowiees.CafeteriaEPSEVG.dto.response.client.ClientDetailResponse;
+import com.github.jowiees.CafeteriaEPSEVG.dto.response.client.ClientSummaryResponse;
 import com.github.jowiees.CafeteriaEPSEVG.service.ClientService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("clients")
+@RequiredArgsConstructor
 public class ClientController {
 
     private final ClientService clientService;
 
-    public ClientController(ClientService clientService) {
-        this.clientService = clientService;
-    }
-
+    @SuppressWarnings("NullableProblems")
     @GetMapping
-    public List<ClientResponse> getAllClients() {
-        return clientService.getAll();
+    public Page<ClientSummaryResponse> getAll(@ModelAttribute ClientFilter clientFilter, Pageable pageable) {
+        return clientService.getAll(clientFilter, pageable);
     }
 
-    @GetMapping("students")
-    public List<StudentResponse> getAllStudents() {
-        return clientService.getAllStudents();
-    }
-
-    @GetMapping("professors")
-    public List<ProfessorResponse> getAllProfessors() {
-        return clientService.getAllProfessors();
-    }
-
-    @GetMapping("{memberID}")
-    public ClientResponse getClientById(@PathVariable Integer memberID) {
-        return clientService.getById(memberID);
+    @GetMapping("{id}")
+    public ClientDetailResponse getById(@PathVariable Long id) {
+        return clientService.getById(id);
     }
 }
